@@ -1,0 +1,45 @@
+# Ansible Deployment On Google Cloud Platform (**GCP**) Compute Engine
+This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using Ansible. There are certain steps required for Ansible to connect with Google Cloud Platform, these are detailed below.
+
+## Pre-requisites
+1. Domain created on [Google Domains](https://domains.google.com)
+1. Account to access [Google Could Console](https://console.cloud.google.com)
+1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud.
+
+## Setup Project on Google Cloud Console
+Login into [Google Could Console](https://console.cloud.google.com).
+1. Create a project.
+1. Add a new service account to the project on the IAM & admin ⇒ Service accounts tab.
+1. Grant the new service account permission to the ‘Compute Admin’ Role, within the project, using the Role drop-down menu.
+1. Create a private key for the service account, on the IAM & admin ⇒ Service accounts tab. This private key contains the credentials for the service account. Choose the JSON key type. Download the private key JSON file and place it in a safe location, accessible to Ansible. This file contains the service account’s credentials used to programmatically access GCP and administer compute resources. Note the Email address of the service account, you will need to reference this later in your configuration.
+1. Create an SSH public/private key pair. The SSH key will be used to programmatically access the GCE VM. Creating a separate key pair allows you to limit its use to just the new GCP project. On a Mac, you can use the following commands to create a new key pair and copy the public key to the clipboard. Create keys for users `openfoodnetwork`, `ofn-admin` and the GCP project user/ owner.
+
+    ```bash
+    ssh-keygen -t rsa -f ~/.ssh/openfoodnetwork -C openfoodnetwork
+    cat ~/.ssh/openfoodnetwork.pub | pbcopy
+    ```
+1. Add your new public key clipboard contents to the project, on the Compute Engine ⇒ Metadata ⇒ SSH Keys tab.
+
+## Setup Ansible
+
+1. You will need to install additional packages in order to gather information about GCP-based hosts.
+
+    ```bash
+    pip install requests google-auth
+    ```
+1. Ansible configuration file `ansible.cfg` contains the location of the project’s roles and inventory. The file also contains two configuration items associated with an SSH key pair, which we just created above.
+
+    ```actionscript3
+    [defaults]
+    host_key_checking = False
+    roles_path = roles
+    inventory = inventories/hosts
+    remote_user = {{user_with_access_GCP}}
+    private_key_file = ~/.ssh/{{user_with_access_GCP}}
+    
+    [inventory]
+    enable_plugins = host_list, script, yaml, ini, auto, gcp_compute
+    ```
+
+## Create VM Instance on GCP
+1. Create a VM instance under the above project, follow [quickstart-linux](https://cloud.google.com/compute/docs/quickstart-linux)
