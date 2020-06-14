@@ -13,3 +13,4 @@
 * [cloud.google-reserve-static-external-ip-address](https://cloud.google.com/compute/docs/ip-addresses/reserve-static-external-ip-address#externaladdresses)
 * [send-email-from-alais](https://support.google.com/domains/answer/9437157?hl=en&ref_topic=6293345)
 * [google-domains-forward-email](https://support.google.com/domains/answer/3251241?hl=en#emailForwarding)
+* [free-ssl-certificate-wordpress-google-cloud-click-to-deploy](https://onepagezen.com/free-ssl-certificate-wordpress-google-cloud-click-to-deploy/)
