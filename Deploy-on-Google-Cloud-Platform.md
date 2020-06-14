@@ -4,7 +4,7 @@ This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using 
 
 ## Pre-requisites
 
-1. Clone [ofn-install](https://github.com/openfoodfoundation/ofn-install) and be inside the folder `ofn-install`.
+1. Clone [ofn-install](https://github.com/openfoodfoundation/ofn-install).
 1. Domain created on [Google Domains](https://domains.google.com)
 1. Account to access [Google Could Console](https://console.cloud.google.com)
 1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud.
@@ -55,8 +55,12 @@ Login [Google Could Console](https://console.cloud.google.com).
     sudo apt-get autoremove
     ```
 
+## Connect GCP VM instance with Google Domain
+
+
 ## Setup Ansible
 
+1. Be inside the folder `ofn-install`.
 1. You will need to install additional two packages `requests` and `google-auth` in order to gather information about GCP-based hosts.
 
     ```bash
