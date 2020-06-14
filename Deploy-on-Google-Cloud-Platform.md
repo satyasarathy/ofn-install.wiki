@@ -117,7 +117,7 @@ Setup DNS to point your domain to this vm instance, go to reference page to lear
     cd /home/openfoodnetwork/apps/openfoodnetwork/current
     git rev-parse --short HEAD
     ```
-1. Note the hash value returned above, then go [here](https://github.com/openfoodfoundation/openfoodnetwork/releases) and search for that hash. That will be the released version deployed.
+    Note the hash value returned above, then go [here](https://github.com/openfoodfoundation/openfoodnetwork/releases) and search for that hash. That will be the released version deployed.
 
 ## Overall changes made in ofn-install
 ```bash
