@@ -7,7 +7,17 @@ This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using 
 1. Clone [ofn-install](https://github.com/openfoodfoundation/ofn-install).
 1. Domain created on [Google Domains](https://domains.google.com)
 1. Account to access [Google Could Console](https://console.cloud.google.com)
-1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud.
+1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud. Install latest Google Cloud SDK on Mac using below commands
+    ```bash
+    curl https://sdk.cloud.google.com | bash
+    exec -l $SHELL
+    gcloud init
+    ```
+1. For gcloud, the interactive shell is a part of the Alpha component. This has the contextual help as well as smart auto-complete/auto-suggest features.
+    ```bash
+    gcloud components install alpha
+    gcloud alpha shell
+    ```
 
 ## Setup Project on Google Cloud Console
 
@@ -56,7 +66,7 @@ Login [Google Could Console](https://console.cloud.google.com).
     ```
 
 ## Connect GCP VM instance with Google Domain
-
+Setup DNS to point your domain to this vm instance, go to reference page to learn more.
 
 ## Setup Ansible
 
@@ -83,6 +93,16 @@ Login [Google Could Console](https://console.cloud.google.com).
 ## Ansible provision to gcloud vm instance
 
 1. Be inside the folder `ofn-install`.
+1. Update the files `playbooks/deploy.yml`, `playbooks/provision.yml` and `playbooks/setup.yml` with appropriate values.
+
+    ```yaml
+    vars:
+      gcp_project: {{GCP_Project_Name}}
+      gcp_cred_kind: serviceaccount
+      gcp_cred_file: {{local_path_to_serviceaccount_private_keys.json}}
+      zone: "us-central1-a"
+      region: "us-central1"
+    ```
 1. For the first time and only once, run the command
     ```bash
     ansible-playbook site.yml --limit=in-prod -e "git_version=v2.9.10" -vvvv
@@ -98,3 +118,30 @@ Login [Google Could Console](https://console.cloud.google.com).
     git rev-parse --short HEAD
     ```
 1. Note the hash value returned above, then go [here](https://github.com/openfoodfoundation/openfoodnetwork/releases) and search for that hash. That will be the released version deployed.
+
+## Overall changes made in ofn-install
+```bash
+ofn-install$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   ansible.cfg
+        deleted:    inventory/group_vars/india.yml
+        modified:   inventory/hosts
+        modified:   playbooks/deploy.yml
+        modified:   playbooks/provision.yml
+        modified:   playbooks/setup.yml
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        files/keys/ofn-admin.pub
+        files/keys/satyasarathy_gmail_com.pub
+        inventory/group_vars/in.yml
+        inventory/host_vars/www.openfoodindia.org/
+        ssh_keys
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
