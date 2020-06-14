@@ -1,13 +1,17 @@
-# Ansible Deployment On Google Cloud Platform (**GCP**) Compute Engine
+# Ansible Deployment On GCP Compute Engine
+
 This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using Ansible. There are certain steps required for Ansible to connect with Google Cloud Platform, these are detailed below.
 
 ## Pre-requisites
+
+1. Clone [ofn-install](https://github.com/openfoodfoundation/ofn-install) and be inside the folder `ofn-install`.
 1. Domain created on [Google Domains](https://domains.google.com)
 1. Account to access [Google Could Console](https://console.cloud.google.com)
 1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud.
 
 ## Setup Project on Google Cloud Console
-Login into [Google Could Console](https://console.cloud.google.com).
+
+Login [Google Could Console](https://console.cloud.google.com).
 1. Create a project.
 1. Add a new service account to the project on the IAM & admin ⇒ Service accounts tab.
 1. Grant the new service account permission to the ‘Compute Admin’ Role, within the project, using the Role drop-down menu.
@@ -18,11 +22,42 @@ Login into [Google Could Console](https://console.cloud.google.com).
     ssh-keygen -t rsa -f ~/.ssh/openfoodnetwork -C openfoodnetwork
     cat ~/.ssh/openfoodnetwork.pub | pbcopy
     ```
-1. Add your new public key clipboard contents to the project, on the Compute Engine ⇒ Metadata ⇒ SSH Keys tab.
+
+## Create VM Instance on GCP
+
+1. Create a VM instance under the above project, follow [quickstart-linux](https://cloud.google.com/compute/docs/quickstart-linux)
+1. Using the gcloud CLI tool or Google Cloud Console, we should be able to view our newly provisioned resources on GCP using the Compute Engine ⇒ VM instances ⇒ Details tab.
+1. Next, examine the Network interface details tab. Here we see details about the network and subnetwork our VM is running within. We see the internal and external IP addresses of the VM. We also see the firewall rules, including our new rule, allowing TCP ingress traffic on port 80.
+1. Add your new public keys contents (created above) to the this project, on the Compute Engine ⇒ Metadata ⇒ SSH Keys tab.
+1. Describe project with all valid ssh keys
+    ```bash
+    gcloud compute project-info describe
+    ```
+1. Add metadata list in to gcloud, copy all the ssh keys and update local file `/ofn-install/ssh_keys`
+    ```bash
+    gcloud compute project-info add-metadata --metadata-from-file ssh-keys=./ssh_keys
+    ```
+1. Update local ~/.ssh to reflect the gcloud ssh keys, [config_ssh](https://cloud.google.com/sdk/gcloud/reference/compute/config-ssh)
+    ```bash
+    gcloud compute config-ssh
+    ```
+1. Now you can connect to the gcloud vm instance from your local laptop
+    ```bash
+    ssh {{user_with_access_GCP}}@{{vm_external_ip}}
+    ```
+
+    ```bash
+    gcloud compute ssh {{user_with_access_GCP}}@{{vm_external_ip}}
+    ```
+1. By default GCP Ubuntu installs nginx 1.10, login the vm instance using ssh and manually delete nginx, use below commands.
+    ```bash
+    sudo apt-get purge nginx nginx-common
+    sudo apt-get autoremove
+    ```
 
 ## Setup Ansible
 
-1. You will need to install additional packages in order to gather information about GCP-based hosts.
+1. You will need to install additional two packages `requests` and `google-auth` in order to gather information about GCP-based hosts.
 
     ```bash
     pip install requests google-auth
@@ -41,5 +76,21 @@ Login into [Google Could Console](https://console.cloud.google.com).
     enable_plugins = host_list, script, yaml, ini, auto, gcp_compute
     ```
 
-## Create VM Instance on GCP
-1. Create a VM instance under the above project, follow [quickstart-linux](https://cloud.google.com/compute/docs/quickstart-linux)
+## Ansible provision to gcloud vm instance
+
+1. Be inside the folder `ofn-install`.
+1. For the first time and only once, run the command
+    ```bash
+    ansible-playbook site.yml --limit=in-prod -e "git_version=v2.9.10" -vvvv
+    ```
+1. For future upgrades, run the command
+    ```bash
+    ansible-playbook playbooks/deploy.yml --limit in-prod -e "git_version=v2.9.10" -vvvv
+    ```
+1. To find the version installed on vm instance, login to vm instance with user `openfoodnetwork`
+    ```bash
+    ssh openfoodnetwork@{{vm_external_ip}}
+    cd /home/openfoodnetwork/apps/openfoodnetwork/current
+    git rev-parse --short HEAD
+    ```
+1. Note the hash value returned above, then go [here](https://github.com/openfoodfoundation/openfoodnetwork/releases) and search for that hash. That will be the released version deployed.
