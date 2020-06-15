@@ -25,7 +25,7 @@ Login [Google Could Console](https://console.cloud.google.com).
 1. Create a project.
 1. Add a new service account to the project on the IAM & admin ⇒ Service accounts tab.
 1. Grant the new service account permission to the ‘Compute Admin’ Role, within the project, using the Role drop-down menu.
-1. Create a private key for the service account, on the IAM & admin ⇒ Service accounts tab. This private key contains the credentials for the service account. Choose the JSON key type. Download the private key JSON file and place it in a safe location, accessible to Ansible. This file contains the service account’s credentials used to programmatically access GCP and administer compute resources.
+1. Create a private key for the service account, on the IAM & admin ⇒ Service accounts tab. This private key contains the credentials for the service account. Choose the JSON key type. Download the private key JSON file and place it in a safe location, accessible to Ansible. This file contains the service account’s credentials used to programmatically access GCP and administer compute resources through Ansible.
 1. Create an SSH public/private key pair. The SSH key will be used to programmatically access the GCE VM. Creating a separate key pair allows you to limit its use to just the new GCP project. On a Mac, you can use the following commands to create a new key pair and copy the public key to the clipboard. Create keys for users `openfoodnetwork`, `ofn-admin` and the GCP project user/ owner.
 
     ```bash
