@@ -43,7 +43,7 @@ Login [Google Could Console](https://console.cloud.google.com).
     ```bash
     gcloud compute project-info describe
     ```
-1. Add metadata list in to gcloud, copy all the ssh keys and update local file `/ofn-install/ssh_keys`
+1. Another way to add metadata list in to gcloud, copy all the ssh keys and create a local file `/ofn-install/ssh_keys`
     ```bash
     gcloud compute project-info add-metadata --metadata-from-file ssh-keys=./ssh_keys
     ```
