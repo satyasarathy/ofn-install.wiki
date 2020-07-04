@@ -119,29 +119,11 @@ Setup DNS to point your domain to this vm instance, go to [reference](https://gi
     ```
     Note the hash value returned above, then go [here](https://github.com/openfoodfoundation/openfoodnetwork/releases) and search for that hash. That will be the released version deployed.
 
-## Overall changes made in ofn-install
-```bash
-ofn-install$ git status
-On branch master
-Your branch is up to date with 'origin/master'.
-
-Changes not staged for commit:
-  (use "git add/rm <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   ansible.cfg
-        deleted:    inventory/group_vars/india.yml
-        modified:   inventory/hosts
-        modified:   playbooks/deploy.yml
-        modified:   playbooks/provision.yml
-        modified:   playbooks/setup.yml
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        files/keys/ofn-admin.pub
-        files/keys/satyasarathy_gmail_com.pub
-        inventory/group_vars/in.yml
-        inventory/host_vars/www.openfoodindia.org/
-        ssh_keys
-
-no changes added to commit (use "git add" and/or "git commit -a")
-```
+## Overall changes made in ofn-install 
+The changes made are already committed in repository. Make sure the public/private keys are present in your local ~/.ssh.
+The following files needs to be available before deployment.
+* ofn_india_ssh_keys
+* ofn_india_cred_file.json
+* files/keys/ofn-admin.pub
+* files/keys/satyasarathy_gmail_com.pub
+* inventory/host_vars/openfoodindia.org/secrets.yml
