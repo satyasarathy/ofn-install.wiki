@@ -103,6 +103,7 @@ Setup DNS to point your domain to this vm instance, go to [reference](https://gi
       zone: "us-central1-a"
       region: "us-central1"
     ```
+1. Pick a stable version to deploy from Open Food Network [releases](#https://github.com/openfoodfoundation/openfoodnetwork/releases).
 1. For the first time and only once, run the command
     ```bash
     ansible-playbook site.yml --limit=in-prod -e "git_version=v2.9.10" -vvvv
