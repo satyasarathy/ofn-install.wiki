@@ -66,7 +66,7 @@ Login [Google Could Console](https://console.cloud.google.com).
     ```
 
 ## Connect GCP VM instance with Google Domain
-Setup DNS to point your domain to this vm instance, go to reference page to learn more.
+Setup DNS to point your domain to this vm instance, go to [reference](https://github.com/satyasarathy/ofn-install/wiki/References) page to learn more.
 
 ## Setup Ansible
 
