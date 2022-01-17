@@ -98,6 +98,7 @@ Setup DNS to point your domain to this vm instance, go to [reference](https://gi
 ## Ansible provision to gcloud vm instance
 
 1. Be inside the folder `ofn-install`.
+1. Update `inventory/hosts` with the VM external IP. E.g `openfoodindia.org ansible_host=34.131.113.154`
 1. Update the files `playbooks/deploy.yml`, `playbooks/provision.yml` and `playbooks/setup.yml` with appropriate values.
 
     ```yaml
