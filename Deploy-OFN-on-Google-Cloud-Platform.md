@@ -31,6 +31,9 @@ Login [Google Could Console](https://console.cloud.google.com).
     ```bash
     ssh-keygen -t rsa -f ~/.ssh/openfoodnetwork -C openfoodnetwork
     cat ~/.ssh/openfoodnetwork.pub | pbcopy
+
+    ssh-keygen -t rsa -f ~/.ssh/ofn-admin -C ofn-admin
+    cat ~/.ssh/ofn-admin.pub | pbcopy
     ```
 
 ## Create VM Instance on GCP
@@ -51,11 +54,12 @@ Login [Google Could Console](https://console.cloud.google.com).
     ```bash
     gcloud compute config-ssh
     ```
+    E.g. `ssh ofn-india-instance.asia-south2-a.ofn-india`
 1. Now you can connect to the gcloud vm instance from your local laptop
     ```bash
     ssh {{user_with_access_GCP}}@{{vm_external_ip}}
     ```
-
+    E.g. `ssh -i ~/.ssh/ofn-admin ofn-admin@34.131.113.154`
     ```bash
     gcloud compute ssh {{user_with_access_GCP}}@{{vm_external_ip}}
     ```
