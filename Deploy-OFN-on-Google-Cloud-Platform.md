@@ -75,6 +75,7 @@ Setup DNS to point your domain to this vm instance, go to [reference](https://gi
 ## Setup Ansible
 
 1. Be inside the folder `ofn-install`.
+1. For new installation run `ansible-galaxy install -r bin/requirements.yml`, else you will face roles missing errors.
 1. You will need to install additional two packages `requests` and `google-auth` in order to gather information about GCP-based hosts.
 
     ```bash
