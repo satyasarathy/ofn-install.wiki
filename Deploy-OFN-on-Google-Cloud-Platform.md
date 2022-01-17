@@ -7,7 +7,7 @@ This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using 
 1. Clone [ofn-install](https://github.com/satyasarathy/ofn-install).
 1. Be in `off-install`
 1. `pyenv install 2.7.4`
-   `pyenv virtualenv 3.8.2 ofn-install`
+   `pyenv virtualenv 2.7.4 ofn-install`
 1. Domain created on [Google Domains](https://domains.google.com)
 1. Account to access [Google Could Console](https://console.cloud.google.com)
 1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud. Install latest Google Cloud SDK on Mac using below commands
