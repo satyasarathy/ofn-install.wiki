@@ -2,10 +2,29 @@
 
 This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using Ansible. There are certain steps required for Ansible to connect with Google Cloud Platform, these are detailed below.
 
+## Update/ sync with origin openfoodfoundation/ofn-install
+1. Clone your fork [ofn-install](https://github.com/satyasarathy/ofn-install).
+1. Be in folder `cd ofn-install`
+1. Check the upstream `git remote -v`
+1. If you have not created before any upstream then you will not see `git@github.com:openfoodfoundation/ofn-install.git`
+1. If you did not create the upstream, create upstream using `git remote add upstream git@github.com:openfoodfoundation/ofn-install.git`
+1. Verify the new upstream repository you've specified for your fork using `git remote -v`, you should see:
+   ```
+   origin	git@github.com:satyasarathy/ofn-install.git (fetch)
+   origin	git@github.com:satyasarathy/ofn-install.git (push)
+   upstream	git@github.com:openfoodfoundation/ofn-install.git (fetch)
+   upstream	git@github.com:openfoodfoundation/ofn-install.git (push)
+   ```
+1. Fetch the branches and their respective commits from the upstream repository, `git fetch upstream`
+1. Check out your fork's local default branch - in this case, we use `master`, `git checkout master`
+1. Merge the changes from the upstream default branch - in this case, `upstream/master` - into your local default branch. This brings your fork's default branch into sync with the upstream repository, without losing your local changes, `git merge upstream/master`
+1. Syncing your fork only updates your local copy of the repository. To update your fork on GitHub.com, you must push your changes. Commit any updates and push your changes.
+
 ## Pre-requisites
 
-1. Clone [ofn-install](https://github.com/satyasarathy/ofn-install).
-1. Be in `off-install`
+1. Clone your fork [ofn-install](https://github.com/satyasarathy/ofn-install).
+1. Sync your fork with the latest using the above steps.
+1. Be in folder `cd ofn-install`
 1. Domain created on [Google Domains](https://domains.google.com)
 1. Account to access [Google Could Console](https://console.cloud.google.com)
 1. Install and setup [gCloud SDK](https://cloud.google.com/sdk/install) on your local machine to remotely interact with Google Cloud. Install latest Google Cloud SDK on Mac using below commands
