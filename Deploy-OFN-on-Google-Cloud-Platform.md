@@ -36,7 +36,7 @@ This wiki is a reference to deploy OFN on Google Cloud Platform (**GCP**) using 
 1. For gcloud, the interactive shell is a part of the Alpha component. This has the contextual help as well as smart auto-complete/auto-suggest features.
     ```bash
     gcloud components install alpha
-    gcloud alpha shell
+    gcloud cloud-shell ssh
     ```
 
 ## Setup Project on Google Cloud Console
