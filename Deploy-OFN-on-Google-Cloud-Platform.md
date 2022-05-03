@@ -124,11 +124,11 @@ Setup DNS to point your domain to this vm instance, go to [reference](https://gi
 
     ```yaml
     vars:
-      gcp_project: {{GCP_Project_Name}}
+      gcp_project: ofn-india
       gcp_cred_kind: serviceaccount
-      gcp_cred_file: {{local_path_to_serviceaccount_private_keys.json}}
-      zone: "us-central1-a"
-      region: "us-central1"
+      gcp_cred_file: ../ofn-india-access/ofn-india-475b34fb8604.json
+      zone: "asia-south2-a"
+      region: "asia-south2"
     ```
 1. Pick a stable version to deploy from Open Food Network [releases](https://github.com/openfoodfoundation/openfoodnetwork/releases).
 1. For the first time and only once, run the command
