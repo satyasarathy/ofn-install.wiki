@@ -58,6 +58,7 @@ Login [Google Could Console](https://console.cloud.google.com).
 
 ## Create VM Instance on GCP
 
+1. Use Ubuntu 18.4 version, Ubuntu 20 gives error.
 1. Create a VM instance under the above project, follow [quickstart-linux](https://cloud.google.com/compute/docs/quickstart-linux)
 1. Using the gcloud CLI tool or Google Cloud Console, we should be able to view our newly provisioned resources on GCP using the Compute Engine ⇒ VM instances ⇒ Details tab.
 1. Next, examine the Network interface details tab. Here we see details about the network and subnetwork our VM is running within. We see the internal and external IP addresses of the VM. We also see the firewall rules, including our new rule, allowing TCP ingress traffic on port 80.
