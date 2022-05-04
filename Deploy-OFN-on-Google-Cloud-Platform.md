@@ -93,6 +93,8 @@ Login [Google Could Console](https://console.cloud.google.com).
 ## Connect GCP VM instance with Google Domain
 Setup DNS to point your domain to this vm instance, go to [reference](https://github.com/satyasarathy/ofn-install/wiki/References) page to learn more.
 
+To find out the name servers run the command `gcloud dns managed-zones describe off-india-zone`. Use these name servers to update your domain [DNS](https://cloud.google.com/dns/docs/update-name-servers)
+
 ## Setup Ansible
 
 1. Configure Ansible [refer here](https://github.com/openfoodfoundation/ofn-install/wiki/Configuration). Ensure roles are created and `inventory/host_vars/openfoodindia.org/secrets.yml` is created.
