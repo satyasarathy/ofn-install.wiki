@@ -93,7 +93,13 @@ Login [Google Could Console](https://console.cloud.google.com).
 ## Connect GCP VM instance with Google Domain
 Setup DNS to point your domain to this vm instance, go to [reference](https://github.com/satyasarathy/ofn-install/wiki/References) page to learn more.
 
-To find out the name servers run the command `gcloud dns managed-zones describe ofn-india-zone`. Use these name servers to update your domain [DNS](https://cloud.google.com/dns/docs/update-name-servers)
+### Google Domains Default Name servers
+- Visit [domain](https://domains.google.com/registrar/openfoodindia.org/dns) and add A record with the IP of the gcloud vm instance (34.131.113.154).
+- Add CNAME records for www. and about.
+
+### Google Domains Custom Name servers
+- You can create [zone](https://console.cloud.google.com/net-services/dns/zones?project=ofn-india) under Cloud DNS and the name servers created here can then be updated in google domains custom name servers section.
+- To find out the name servers run the command `gcloud dns managed-zones describe ofn-india-zone`. Use these name servers to update your domain [DNS](https://cloud.google.com/dns/docs/update-name-servers)
 
 ## Setup Ansible
 
