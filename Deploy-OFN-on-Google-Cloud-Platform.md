@@ -93,7 +93,7 @@ Login [Google Could Console](https://console.cloud.google.com).
 ## Connect GCP VM instance with Google Domain
 Setup DNS to point your domain to this vm instance, go to [reference](https://github.com/satyasarathy/ofn-install/wiki/References) page to learn more.
 
-To find out the name servers run the command `gcloud dns managed-zones describe off-india-zone`. Use these name servers to update your domain [DNS](https://cloud.google.com/dns/docs/update-name-servers)
+To find out the name servers run the command `gcloud dns managed-zones describe ofn-india-zone`. Use these name servers to update your domain [DNS](https://cloud.google.com/dns/docs/update-name-servers)
 
 ## Setup Ansible
 
