@@ -1,0 +1,1 @@
+Refer this [admin link](https://ofn-user-guide.gitbook.io/ofn-super-admin-guide/) to set up the about us page in word press and other administrative tasks.
